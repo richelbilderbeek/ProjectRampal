@@ -13,6 +13,7 @@
 #include "newick.h"
 #include "ui_dialogrampaltest.h"
 #include "test.h"
+using namespace ribi;
 //---------------------------------------------------------------------------
 DialogRampalTest::DialogRampalTest(QWidget *parent) :
     QDialog(parent,Qt::Window),
@@ -125,7 +126,7 @@ void DialogRampalTest::onAnyChange()
   {
     const std::string s = ui->edit_newick->text().toStdString();
     const BinaryNewickVector n(s);
-    const BigInteger complexity = Newick::CalcComplexity(n.Get());
+    const BigInteger complexity = ribi::newick::CalcComplexity(n.Peek());
     const std::string c_str = bigIntegerToString(complexity);
     ui->label_input_feedback->setText(
           QString("Newick complexity: ")

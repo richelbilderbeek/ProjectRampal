@@ -38,6 +38,7 @@
 #include "dialogrampaltest.h"
 #include "newick.h"
 #include "test.h"
+using namespace ribi;
 //---------------------------------------------------------------------------
 //From htpp://www.richelbilderbeek.nl/CppGetRandomUniform.htm
 double GetRandomUniform()
@@ -265,7 +266,7 @@ int main(int argc, char* argv[])
     }
     else if (argv2 == "-r")
     {
-      newick = Newick::CreateRandomNewick(7,7);
+      newick = ribi::newick::CreateRandomNewick(7,7);
     }
     else
     {
@@ -291,7 +292,7 @@ int main(int argc, char* argv[])
       << "Theta: '" << theta << "'\n"
       << "Newick: '" << newick << "'\n"
       << "Number of combinations: "
-      << Newick::CalcNumOfCombinations(BinaryNewickVector(newick).Get())
+      << ribi::newick::CalcNumOfCombinationsBinary(BinaryNewickVector(newick).Peek())
       << "\n\n\n\n\n"
       << "TestName\t\t\tProbability\tTime\n";
 

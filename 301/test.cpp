@@ -28,6 +28,7 @@
 #include "newick.h"
 #include "stopwatch.h"
 #include "test.h"
+using namespace ribi;
 //---------------------------------------------------------------------------
 ///Create all tests according to the flags given.
 ///Test parameters:\n
@@ -97,15 +98,15 @@ const std::vector<std::string> Test::FileToVector(const std::string& fileName)
 const BigInteger Test::GetComplexity() const
 {
   const BinaryNewickVector n(GetNewick());
-  return Newick::CalcComplexity(n.Get());
+  return ribi::newick::CalcComplexity(n.Peek());
 }
 //---------------------------------------------------------------------------
 //Ewensprobability = probability * num_of_combinations
 const std::string Test::GetEwensProbability() const
 {
   const BigInteger n_combinations
-    = Newick::CalcNumOfCombinations(
-        BinaryNewickVector(GetNewick()).Get());
+    = ribi::newick::CalcNumOfCombinationsBinary(
+        BinaryNewickVector(GetNewick()).Peek());
   try
   {
     const int i = n_combinations.toInt();
@@ -143,8 +144,8 @@ bool Test::Execute(
 
   if (sys_error == 0)
   {
-    m_time = s.elapsed();
-    assert(FileExists(result_filename));
+    m_time = s.GetElapsedSecs();
+    assert(FileExists(output_filename));
     m_probability = ReadDoubleFromFile(output_filename);
     return true;
   }
@@ -280,9 +281,9 @@ bool TestTwoDigitNewickDebug::Execute()
   const int sys_error = std::system(command.c_str());
   if (sys_error == 0)
   {
-    time = s.elapsed();
+    time = s.GetElapsedSecs();
     const std::string result_filename = "Result_probability.txt";
-    assert(FileExists(result_filename));
+    assert(FileExists(output_filename));
     probability = ReadDoubleFromFile(result_filename);
     return true;
   }
@@ -348,9 +349,9 @@ bool TestTwoDigitNewickRelease::Execute()
 
   if (sys_error == 0)
   {
-    m_time = s.elapsed();
+    m_time = s.GetElapsedSecs();
     const std::string result_filename = "Result_probability.txt";
-    assert(FileExists(result_filename));
+    assert(FileExists(output_filename));
     m_probability = ReadDoubleFromFile(result_filename);
     return true;
   }
