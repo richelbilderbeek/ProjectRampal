@@ -3,3 +3,4 @@ Etienne
 ProjectRampal
 Rampal
 Richèl
+codecov
