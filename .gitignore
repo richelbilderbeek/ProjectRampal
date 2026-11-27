@@ -28,3 +28,7 @@
 *.app
 
 site/
+
+wordlist.dic
+
+coverage/
