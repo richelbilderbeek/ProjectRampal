@@ -1,10 +1,10 @@
-# Check links on the 18th day of the month.
-# 18th as the first letter of the project name (Rampal) is the 18th letter in the alphabet.
+# Check links on the 16th day of the month.
+# 16th as the first letter of the project name (ProjectRampal) is the 16th letter in the alphabet.
 on:
   push:
   pull_request:
   schedule:
-  - cron: "0 0 18 * *"
+  - cron: "0 0 16 * *"
   workflow_dispatch:
 
 name: check_links
