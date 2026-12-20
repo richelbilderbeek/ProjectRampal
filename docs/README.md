@@ -8,5 +8,4 @@ ProjectRampal is one of [Richèl Bilderbeek's tools](https://richelbilderbeek.gi
 
 ## Links
 
-- [Source code](https://github.com/richelbilderbeek/ProjectRampal)
 - [Richèl Bilderbeek's tools](https://richelbilderbeek.github.io/tools/)
