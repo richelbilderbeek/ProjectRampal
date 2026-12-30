@@ -4,3 +4,6 @@ ProjectRampal
 Rampal
 Richèl
 codecov
+CI
+ID
+GPL
